@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hapus Akun — HadirIn</title>
+  <meta name="description" content="Cara menghapus akun HadirIn / How to delete your HadirIn account">
+  <!-- Ganti href di bawah dengan "logo_hadirin.png" jika sudah memiliki file logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='34'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --subtle: #f4f7fc;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --link: #1d4ed8;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a;
+        --subtle: #161c26;
+        --ink: #f1f5f9;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --line: #242e3d;
+        --brand: #3b82f6;
+        --brand-soft: rgba(59, 130, 246, 0.14);
+        --link: #60a5fa;
+        --nav-bg: rgba(15, 19, 26, 0.92);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-sep {
+      color: var(--line);
+      font-weight: 400;
+      margin: 0 2px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 14.5px;
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      color: var(--link);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Document Header */
+    .doc-header {
+      max-width: 720px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.2;
+    }
+
+    .doc-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    /* Main Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .layout {
+        grid-template-columns: 230px minmax(0, 680px);
+        gap: 64px;
+      }
+    }
+
+    /* Desktop TOC (Plain Editorial, Hidden Scrollbar) */
+    .toc-desktop {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .toc-desktop {
+        display: block;
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .toc-desktop::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .toc-label {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 4.5px 0 4.5px 14px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.38;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--ink);
+    }
+
+    .toc-list a.active {
+      color: var(--link);
+      font-weight: 600;
+      border-left-color: var(--brand);
+    }
+
+    /* Mobile TOC */
+    .toc-mobile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: var(--subtle);
+    }
+
+    .toc-mobile summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+
+    .toc-mobile[open] summary {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toc-mobile .toc-list {
+      border-left: 0;
+    }
+
+    .toc-mobile .toc-list a {
+      padding: 5px 0;
+      border-left: 0;
+      margin-left: 0;
+      font-size: 13.5px;
+    }
+
+    @media (min-width: 900px) {
+      .toc-mobile { display: none; }
+    }
+
+    /* Language Panels */
+    .lang-panel {
+      display: none;
+    }
+
+    .lang-panel.active {
+      display: block;
+    }
+
+    /* Editorial Typography */
+    .intro {
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--body);
+    }
+
+    section.policy-section {
+      padding-top: 28px;
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.policy-section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    b, strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    ul, ol {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    ol li::marker {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    /* Subtle Note Block */
+    .note-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0 0;
+      font-size: 14.5px;
+    }
+
+    .note-box p {
+      margin: 0;
+    }
+
+    /* Email Details Block */
+    .email-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 0;
+      font-size: 14.5px;
+    }
+
+    .email-box p {
+      margin: 4px 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 12px 18px; }
+      .page { padding: 32px 18px 64px; }
+      .brand-sep, .brand-sub { display: none; }
+      .footer-inner { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <!-- Jika sudah ada file logo, ganti <span class="brand-mark">H</span> dengan: <img src="logo_hadirin.png" alt="Logo HadirIn"> -->
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>HadirIn</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub" id="navSubtitle">Hapus Akun</span>
+      </a>
+
+      <nav class="lang-tabs" aria-label="Pilih bahasa">
+        <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="doc-header">
+      <h1 id="pageHeading">Cara Menghapus Akun HadirIn</h1>
+      <p class="doc-meta">
+        <span id="pageUpdated">Terakhir diperbarui: 28 Desember 2026</span>
+        <span>&middot;</span>
+        <span><span id="pkgLabel">Nama paket aplikasi:</span> <code>app.project.kelompokmaju</code></span>
+      </p>
+    </div>
+
+    <div class="layout">
+      <!-- Desktop Sidebar TOC -->
+      <aside class="toc-desktop" aria-label="Daftar Isi">
+        <p class="toc-label" id="tocLabelDesktop">Daftar Isi</p>
+        <ul class="toc-list" id="tocDesktopList"></ul>
+      </aside>
+
+      <div>
+        <!-- Mobile Collapsible TOC -->
+        <details class="toc-mobile">
+          <summary>
+            <span id="tocLabelMobile">Daftar Isi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <ul class="toc-list" id="tocMobileList"></ul>
+        </details>
+
+        <!-- ==================== BAHASA INDONESIA ==================== -->
+        <article id="id" lang="id" class="lang-panel active">
+          <p class="intro">
+            Kamu dapat menghapus akun HadirIn dan seluruh datamu kapan saja. Ada dua cara yang bisa kamu pilih.
+          </p>
+
+          <section class="policy-section" id="id-1" data-toc="Cara 1: Dari dalam aplikasi">
+            <h2>Cara 1: Dari dalam aplikasi (paling cepat)</h2>
+            <ol>
+              <li>Buka aplikasi HadirIn dan masuk ke akunmu.</li>
+              <li>Di halaman Home, ketuk ikon <b>profil</b> di pojok kanan atas.</li>
+              <li>Pilih <b>Pengaturan Akun</b>.</li>
+              <li>Ketuk <b>Hapus akun</b>, lalu konfirmasi.</li>
+              <li>Jika diminta masuk ulang demi keamanan, masuk kembali lalu ulangi langkah 4.</li>
+            </ol>
+          </section>
+
+          <section class="policy-section" id="id-2" data-toc="Cara 2: Lewat email">
+            <h2>Cara 2: Lewat email (jika tidak bisa membuka aplikasi)</h2>
+            <p>
+              Kirim email dari alamat email yang kamu pakai untuk mendaftar. Kami menghapus akunmu paling lambat 30 hari dan memberi konfirmasi lewat email.
+            </p>
+            <div class="email-box">
+              <p><b>Tujuan:</b> <a href="mailto:raisyafathuljabbar@gmail.com?subject=Hapus%20akun%20HadirIn">raisyafathuljabbar@gmail.com</a></p>
+              <p><b>Subjek:</b> Hapus akun HadirIn</p>
+              <p><b>Pengirim:</b> Alamat email yang terdaftar di HadirIn</p>
+            </div>
+          </section>
+
+          <section class="policy-section" id="id-3" data-toc="Data yang dihapus">
+            <h2>Data yang dihapus</h2>
+            <ul>
+              <li>Akun Firebase: email, nama tampilan, dan ID pengguna.</li>
+              <li>Seluruh data lokal di perangkat: profil mahasiswa, daftar mata kuliah, jadwal kuliah, catatan absensi, riwayat kehadiran, dan pengaturan pengingat (hanya pada penghapusan lewat aplikasi).</li>
+            </ul>
+            <div class="note-box">
+              <p>
+                Data lokal berada di perangkatmu, sehingga tidak dapat kami hapus dari jarak jauh. Jika kamu menghapus akun lewat email, hapus juga data lokal dengan mencopot aplikasi atau memilih <b>Hapus data</b> pada pengaturan aplikasi di perangkat. File rekap PDF yang sudah kamu simpan ke penyimpanan perangkat dapat dihapus langsung melalui pengelola berkas (File Manager).
+              </p>
+            </div>
+          </section>
+
+          <section class="policy-section" id="id-4" data-toc="Data yang tidak disimpan">
+            <h2>Data yang tidak kami simpan</h2>
+            <ul>
+              <li>Foto jadwal dari fitur Scan Jadwal tidak disimpan oleh aplikasi.</li>
+              <li>Aplikasi tidak mengumpulkan data lokasi (GPS) maupun biometrik.</li>
+              <li>Data teknis yang diproses Google (misalnya log layanan) mengikuti kebijakan Google dan di luar kendali kami.</li>
+            </ul>
+          </section>
+        </article>
+
+        <!-- ==================== ENGLISH ==================== -->
+        <article id="en" lang="en" class="lang-panel">
+          <p class="intro">
+            You can delete your HadirIn account and all your data at any time. There are two ways.
+          </p>
+
+          <section class="policy-section" id="en-1" data-toc="Option 1: Inside the app">
+            <h2>Option 1: Inside the app (fastest)</h2>
+            <ol>
+              <li>Open HadirIn and sign in.</li>
+              <li>On Home, tap the <b>profile</b> icon at the top right.</li>
+              <li>Choose <b>Account Settings</b>.</li>
+              <li>Tap <b>Delete account</b> and confirm.</li>
+              <li>If asked to sign in again for security, sign in and repeat step 4.</li>
+            </ol>
+          </section>
+
+          <section class="policy-section" id="en-2" data-toc="Option 2: By email">
+            <h2>Option 2: By email (if you cannot open the app)</h2>
+            <p>
+              Send an email from the address you registered with. We delete your account within 30 days and confirm by email.
+            </p>
+            <div class="email-box">
+              <p><b>To:</b> <a href="mailto:raisyafathuljabbar@gmail.com?subject=Delete%20HadirIn%20account">raisyafathuljabbar@gmail.com</a></p>
+              <p><b>Subject:</b> Delete HadirIn account</p>
+              <p><b>From:</b> Your registered email address</p>
+            </div>
+          </section>
+
+          <section class="policy-section" id="en-3" data-toc="What is deleted">
+            <h2>What is deleted</h2>
+            <ul>
+              <li>Firebase account: email, display name and user ID.</li>
+              <li>All local data on the device: student profile, courses, class schedules, attendance logs, summary records and reminder settings (only when deleting from inside the app).</li>
+            </ul>
+            <div class="note-box">
+              <p>
+                Local data lives on your device, so we cannot delete it remotely. If you delete your account by email, also remove local data by uninstalling the app or choosing <b>Clear data</b> in your device's app settings. Any exported PDF attendance reports saved to your device can be deleted directly from your File Manager.
+              </p>
+            </div>
+          </section>
+
+          <section class="policy-section" id="en-4" data-toc="What we do not keep">
+            <h2>What we do not keep</h2>
+            <ul>
+              <li>Schedule photos from the Schedule Scanner are not stored by the app.</li>
+              <li>The app does not collect location (GPS) or biometric data.</li>
+              <li>Technical data processed by Google (for example service logs) follows Google's policies and is outside our control.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>HadirIn &middot; app.project.kelompokmaju &middot; Kelompok Maju</span>
+      <a href="mailto:raisyafathuljabbar@gmail.com">raisyafathuljabbar@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const uiText = {
+        id: {
+          title: "Hapus Akun — HadirIn",
+          navSubtitle: "Hapus Akun",
+          heading: "Cara Menghapus Akun HadirIn",
+          updated: "Terakhir diperbarui: 28 Desember 2026",
+          pkgLabel: "Nama paket aplikasi:",
+          toc: "Daftar Isi"
+        },
+        en: {
+          title: "Delete Account — HadirIn",
+          navSubtitle: "Delete Account",
+          heading: "How to Delete Your HadirIn Account",
+          updated: "Last updated: December 28, 2026",
+          pkgLabel: "App package name:",
+          toc: "Contents"
+        }
+      };
+
+      const buttons = document.querySelectorAll(".lang-btn");
+      const panels = {
+        id: document.getElementById("id"),
+        en: document.getElementById("en")
+      };
+      const tocDesktop = document.getElementById("tocDesktopList");
+      const tocMobile = document.getElementById("tocMobileList");
+      const tocMobileBox = document.querySelector(".toc-mobile");
+
+      let observer = null;
+
+      function renderToc(lang) {
+        const sections = panels[lang].querySelectorAll(".policy-section");
+        const html = Array.from(sections).map((sec, i) =>
+          `<li><a href="#${sec.id}" class="${i === 0 ? "active" : ""}">${sec.dataset.toc}</a></li>`
+        ).join("");
+
+        tocDesktop.innerHTML = html;
+        tocMobile.innerHTML = html;
+
+        tocMobile.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (tocMobileBox) tocMobileBox.open = false;
+          });
+        });
+
+        if (observer) observer.disconnect();
+        const links = tocDesktop.querySelectorAll("a");
+
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      function switchLang(lang, updateUrl) {
+        if (!panels[lang]) lang = "id";
+        const t = uiText[lang];
+
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        document.getElementById("navSubtitle").textContent = t.navSubtitle;
+        document.getElementById("pageHeading").textContent = t.heading;
+        document.getElementById("pageUpdated").textContent = t.updated;
+        document.getElementById("pkgLabel").textContent = t.pkgLabel;
+        document.getElementById("tocLabelDesktop").textContent = t.toc;
+        document.getElementById("tocLabelMobile").textContent = t.toc;
+
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle("active", k === lang);
+        });
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        renderToc(lang);
+
+        if (updateUrl && history.replaceState) {
+          history.replaceState(null, "", "#" + lang);
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => switchLang(btn.dataset.lang, true));
+      });
+
+      const hash = window.location.hash.replace("#", "");
+      switchLang(hash === "en" || hash.startsWith("en-") ? "en" : "id", false);
+    })();
+  </script>
+</body>
+</html>
