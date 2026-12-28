@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kebijakan Privasi — HadirIn</title>
+  <meta name="description" content="Kebijakan privasi aplikasi HadirIn / HadirIn app privacy policy">
+  <!-- Ganti href di bawah dengan "logo_hadirin.png" jika sudah memiliki file logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='34'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --subtle: #f4f7fc;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --brand-soft: #eff6ff;
+      --link: #1d4ed8;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a;
+        --subtle: #161c26;
+        --ink: #f1f5f9;
+        --body: #cbd5e1;
+        --muted: #94a3b8;
+        --line: #242e3d;
+        --brand: #3b82f6;
+        --brand-soft: rgba(59, 130, 246, 0.14);
+        --link: #60a5fa;
+        --nav-bg: rgba(15, 19, 26, 0.92);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-sep {
+      color: var(--line);
+      font-weight: 400;
+      margin: 0 2px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 14.5px;
+    }
+
+    .lang-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      color: var(--link);
+      background: var(--brand-soft);
+      font-weight: 600;
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Document Header */
+    .doc-header {
+      max-width: 720px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+
+    .doc-header h1 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.2;
+    }
+
+    .doc-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+
+    /* Main Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .layout {
+        grid-template-columns: 230px minmax(0, 680px);
+        gap: 64px;
+      }
+    }
+
+    /* Desktop TOC (Plain Editorial, Hidden Scrollbar) */
+    .toc-desktop {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .toc-desktop {
+        display: block;
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .toc-desktop::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .toc-label {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 4.5px 0 4.5px 14px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.38;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--ink);
+    }
+
+    .toc-list a.active {
+      color: var(--link);
+      font-weight: 600;
+      border-left-color: var(--brand);
+    }
+
+    /* Mobile TOC */
+    .toc-mobile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: var(--subtle);
+    }
+
+    .toc-mobile summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+
+    .toc-mobile[open] summary {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toc-mobile .toc-list {
+      border-left: 0;
+    }
+
+    .toc-mobile .toc-list a {
+      padding: 5px 0;
+      border-left: 0;
+      margin-left: 0;
+      font-size: 13.5px;
+    }
+
+    @media (min-width: 900px) {
+      .toc-mobile { display: none; }
+    }
+
+    /* Language Panels */
+    .lang-panel {
+      display: none;
+    }
+
+    .lang-panel.active {
+      display: block;
+    }
+
+    /* Editorial Typography */
+    .intro {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--body);
+    }
+
+    .summary-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 0 0 36px;
+    }
+
+    .summary-box-title {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .summary-box li {
+      margin: 6px 0;
+      font-size: 14.5px;
+    }
+
+    section.policy-section {
+      padding-top: 28px;
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    section.policy-section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    b, strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    /* Clean Minimal Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 500px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13.5px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+      padding-right: 18px;
+    }
+
+    /* Contact Block */
+    .contact-list {
+      margin: 12px 0 0;
+      padding: 16px 20px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14.5px;
+    }
+
+    .contact-list p {
+      margin: 4px 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 12px 18px; }
+      .page { padding: 32px 18px 64px; }
+      .brand-sep, .brand-sub { display: none; }
+      .footer-inner { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <!-- Jika sudah ada file logo, ganti <span class="brand-mark">H</span> dengan: <img src="logo_hadirin.png" alt="Logo HadirIn"> -->
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>HadirIn</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub" id="navSubtitle">Kebijakan Privasi</span>
+      </a>
+
+      <nav class="lang-tabs" aria-label="Pilih bahasa">
+        <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="doc-header">
+      <h1 id="pageHeading">Kebijakan Privasi HadirIn</h1>
+      <p class="doc-meta">
+        <span id="pageUpdated">Terakhir diperbarui: 28 Desember 2026</span>
+        <span>&middot;</span>
+        <span><span id="pkgLabel">Nama paket aplikasi:</span> <code>app.project.kelompokmaju</code></span>
+      </p>
+    </div>
+
+    <div class="layout">
+      <!-- Desktop Sidebar TOC -->
+      <aside class="toc-desktop" aria-label="Daftar Isi">
+        <p class="toc-label" id="tocLabelDesktop">Daftar Isi</p>
+        <ul class="toc-list" id="tocDesktopList"></ul>
+      </aside>
+
+      <div>
+        <!-- Mobile Collapsible TOC -->
+        <details class="toc-mobile">
+          <summary>
+            <span id="tocLabelMobile">Daftar Isi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <ul class="toc-list" id="tocMobileList"></ul>
+        </details>
+
+        <!-- ==================== BAHASA INDONESIA ==================== -->
+        <article id="id" lang="id" class="lang-panel active">
+          <p class="intro">
+            HadirIn (&ldquo;kami&rdquo;) adalah aplikasi Android untuk membantu mahasiswa mencatat dan memantau absensi perkuliahan secara mandiri, memindai jadwal kuliah agar terinput otomatis, serta membuat rekap absensi dalam format PDF. Kebijakan ini menjelaskan data apa yang diproses, untuk apa, dan pilihan yang kamu punya. Dengan memakai HadirIn, kamu menyetujui kebijakan ini.
+          </p>
+
+          <div class="summary-box">
+            <p class="summary-box-title">Ringkasan singkat</p>
+            <ul>
+              <li>Data jadwal kuliah, mata kuliah, catatan absensi, dan rekap kehadiran <b>disimpan di perangkatmu</b>, bukan di server kami. Kami tidak mengoperasikan server sendiri.</li>
+              <li>Akun dikelola oleh <b>Google Firebase</b> (email dan sandi, atau akun Google).</li>
+              <li>Foto jadwal <b>hanya dikirim jika kamu memakai fitur Scan Jadwal</b>, ke layanan Gemini milik Google untuk dibaca dan diinput otomatis. Aplikasi tidak menyimpan fotomu.</li>
+              <li>Aplikasi <b>tidak mengakses lokasi (GPS) maupun data biometrik</b>.</li>
+              <li>Tidak ada iklan, tidak ada penjualan data, dan tidak ada pelacak iklan.</li>
+              <li>Kamu bisa <b>menghapus akun dan seluruh datamu langsung dari aplikasi</b>.</li>
+            </ul>
+          </div>
+
+          <section class="policy-section" id="id-1" data-toc="1. Data yang kami proses">
+            <h2>1. Data yang kami proses</h2>
+
+            <h3>Data akun</h3>
+            <ul>
+              <li>Alamat email, nama tampilan, dan ID pengguna Firebase (UID).</li>
+              <li>Jika mendaftar dengan email: sandi diproses dan disimpan oleh Firebase Authentication. Kami tidak dapat melihat sandimu.</li>
+              <li>Jika masuk dengan Google: kami menerima nama dan alamat email dari akun Google yang kamu pilih. Kami tidak menyimpan foto profilmu.</li>
+            </ul>
+
+            <h3>Data yang kamu masukkan (disimpan di perangkat)</h3>
+            <p>Data berikut disimpan dalam basis data lokal di perangkatmu dan <b>tidak dikirim ke server kami</b>:</p>
+            <ul>
+              <li>Profil mahasiswa: nama, email, dan informasi akademik dasar yang kamu isi (seperti NIM, jurusan, atau semester) serta status pengenalan awal (onboarding).</li>
+              <li>Jadwal kuliah: nama mata kuliah, hari, jam kuliah, ruang kelas, nama dosen, dan jumlah pertemuan/SKS.</li>
+              <li>Catatan absensi: tanggal pertemuan, status kehadiran (hadir, izin, sakit, alpa), catatan tambahan, dan persentase kehadiran.</li>
+              <li>Pengaturan pengingat (notifikasi jadwal) dan file rekap PDF yang kamu ekspor ke penyimpanan perangkat.</li>
+            </ul>
+
+            <h3>Foto untuk fitur Scan Jadwal</h3>
+            <p>Saat kamu memilih fitur scan jadwal, kamu mengambil foto jadwal kuliah dengan kamera atau memilih gambar dari galeri. Gambar tersebut <b>dikirim melalui internet ke Google</b> (Gemini API melalui Firebase AI Logic) untuk membaca teks jadwal agar mata kuliah, hari, dan jamnya dapat terinput otomatis ke aplikasi.</p>
+            <ul>
+              <li>Aplikasi tidak menyimpan foto jadwal setelah proses ekstraksi selesai, dan kami tidak menyimpannya di server karena kami tidak punya server.</li>
+              <li>Google memproses gambar sesuai ketentuan layanan Gemini API. Pada versi layanan gratis, Google dapat menggunakan konten yang dikirim untuk meningkatkan produknya. Karena itu, <b>jangan memotret orang, kartu identitas, atau informasi pribadi sensitif lainnya</b>.</li>
+              <li>Sebelum foto dikirim, aplikasi menampilkan pemberitahuan dan kamu bisa membatalkan.</li>
+            </ul>
+
+            <h3>Data teknis otomatis</h3>
+            <p>Firebase dan layanan Google Play memproses data teknis seperti alamat IP, ID instalasi Firebase, informasi perangkat dan versi aplikasi, serta token verifikasi aplikasi (Firebase App Check / Play Integrity). Data ini dipakai untuk keamanan dan mencegah penyalahgunaan layanan. Pada versi ini kami tidak memakai layanan analitik atau pelaporan crash pihak ketiga.</p>
+          </section>
+
+          <section class="policy-section" id="id-2" data-toc="2. Untuk apa data digunakan">
+            <h2>2. Untuk apa data digunakan</h2>
+            <ul>
+              <li>Membuat akun, masuk, dan menjaga keamanan akun.</li>
+              <li>Menyimpan dan menampilkan jadwal kuliah, daftar mata kuliah, serta catatan absensi milikmu.</li>
+              <li>Membaca gambar jadwal kuliah agar terinput otomatis ke dalam aplikasi.</li>
+              <li>Menghitung rekap dan persentase kehadiran serta menghasilkan berkas laporan PDF di perangkatmu.</li>
+              <li>Mengirimkan notifikasi pengingat jadwal kuliah atau absensi sesuai pengaturanmu.</li>
+              <li>Menjaga keamanan layanan dan mencegah penyalahgunaan.</li>
+            </ul>
+            <p>Kami tidak memakai datamu untuk iklan atau profil pemasaran.</p>
+          </section>
+
+          <section class="policy-section" id="id-3" data-toc="3. Layanan pihak ketiga">
+            <h2>3. Layanan pihak ketiga</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Layanan</th>
+                    <th>Fungsi</th>
+                    <th>Data yang diproses</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Firebase Authentication (Google)</td>
+                    <td>Daftar, masuk, lupa sandi, hapus akun</td>
+                    <td>Email, nama, UID, token login</td>
+                  </tr>
+                  <tr>
+                    <td>Masuk dengan Google (Google Sign-In)</td>
+                    <td>Masuk dengan akun Google</td>
+                    <td>Nama, email, token akun Google</td>
+                  </tr>
+                  <tr>
+                    <td>Firebase AI Logic dan Gemini API (Google)</td>
+                    <td>Membaca jadwal kuliah dari foto untuk input otomatis</td>
+                    <td>Foto jadwal yang kamu kirim</td>
+                  </tr>
+                  <tr>
+                    <td>Firebase App Check / Play Integrity (Google)</td>
+                    <td>Memastikan permintaan berasal dari aplikasi asli</td>
+                    <td>Token verifikasi aplikasi dan perangkat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Kebijakan privasi Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Informasi privasi Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.</p>
+          </section>
+
+          <section class="policy-section" id="id-4" data-toc="4. Berbagi data">
+            <h2>4. Berbagi data</h2>
+            <p>Kami tidak menjual datamu. Data hanya diproses oleh penyedia layanan pada tabel di atas, sebatas yang diperlukan agar aplikasi berfungsi. Kami juga dapat mengungkapkan data bila diwajibkan hukum yang berlaku atau untuk melindungi keamanan dan hak pengguna.</p>
+          </section>
+
+          <section class="policy-section" id="id-5" data-toc="5. Izin perangkat">
+            <h2>5. Izin perangkat</h2>
+            <ul>
+              <li><b>Kamera dan galeri foto</b>: hanya dipakai saat kamu memilih fitur scan jadwal. Tanpa izin ini, fitur scan otomatis tidak bisa dipakai, tetapi kamu tetap dapat memasukkan jadwal secara manual.</li>
+              <li><b>Penyimpanan / akses berkas</b>: dipakai untuk menyimpan dan mengekspor file rekap absensi mahasiswa dalam format PDF ke perangkatmu.</li>
+              <li><b>Notifikasi</b>: dipakai untuk mengingatkan jadwal kuliah atau waktu mencatat absensi. Kamu dapat menonaktifkannya kapan saja di pengaturan perangkat.</li>
+              <li><b>Internet</b>: untuk masuk ke akun dan menjalankan fitur Scan Jadwal otomatis. Pencatatan absensi, melihat jadwal, dan ekspor PDF tetap dapat dipakai tanpa internet setelah kamu masuk.</li>
+            </ul>
+            <p>HadirIn <b>tidak meminta atau mengakses izin lokasi (GPS) maupun data biometrik</b>.</p>
+          </section>
+
+          <section class="policy-section" id="id-6" data-toc="6. Penyimpanan dan masa simpan">
+            <h2>6. Penyimpanan dan masa simpan</h2>
+            <ul>
+              <li>Data lokal (jadwal, mata kuliah, dan catatan absensi) tersimpan di perangkatmu sampai kamu menghapusnya, menghapus akun, mencopot aplikasi, atau menghapus data aplikasi.</li>
+              <li>File rekap PDF yang kamu ekspor disimpan di folder penyimpanan perangkatmu dan tetap ada hingga kamu menghapusnya sendiri lewat pengelola berkas.</li>
+              <li>Data akun (email, nama, UID) disimpan oleh Firebase selama akunmu aktif dan dihapus saat kamu menghapus akun.</li>
+              <li>Karena data lokal tidak disinkronkan ke server, data tersebut tidak otomatis pindah ke perangkat lain.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="id-7" data-toc="7. Menghapus akun dan data">
+            <h2>7. Menghapus akun dan data</h2>
+            <p>Di dalam aplikasi: buka HadirIn, ketuk ikon profil di kanan atas halaman Home, pilih <b>Pengaturan Akun</b>, lalu <b>Hapus akun</b> dan konfirmasi. Langkah ini menghapus akun Firebase dan seluruh data lokal milikmu di perangkat itu. Jika diminta masuk ulang demi keamanan, masuk lalu ulangi.</p>
+            <p>Jika tidak bisa membuka aplikasi, kirim email ke <a href="mailto:raisyafathuljabbar@gmail.com?subject=Hapus%20akun%20HadirIn">raisyafathuljabbar@gmail.com</a> dengan subjek &ldquo;Hapus akun HadirIn&rdquo; dari alamat email yang terdaftar. Kami menghapus akunmu paling lambat 30 hari. Panduan lengkap ada di halaman hapus akun.</p>
+          </section>
+
+          <section class="policy-section" id="id-8" data-toc="8. Keamanan">
+            <h2>8. Keamanan</h2>
+            <p>Komunikasi antara aplikasi dan layanan Google memakai koneksi terenkripsi. Data lokal disimpan di penyimpanan privat aplikasi pada perangkatmu. Kami berupaya menjaga keamanan data, tetapi tidak ada metode penyimpanan atau pengiriman data yang sepenuhnya bebas risiko. Menjaga keamanan perangkat dan sandimu juga penting.</p>
+          </section>
+
+          <section class="policy-section" id="id-9" data-toc="9. Hak kamu">
+            <h2>9. Hak kamu</h2>
+            <p>Sesuai peraturan pelindungan data yang berlaku, termasuk Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu berhak mengakses, memperbaiki, dan meminta penghapusan datamu, serta menarik persetujuan. Sebagian besar dapat kamu lakukan langsung di aplikasi (ubah profil, ubah jadwal atau absensi, hapus data, hapus akun). Untuk permintaan lain, hubungi kami lewat email di bawah.</p>
+          </section>
+
+          <section class="policy-section" id="id-10" data-toc="10. Anak-anak">
+            <h2>10. Anak-anak</h2>
+            <p>HadirIn ditujukan bagi mahasiswa dan tidak ditujukan untuk anak di bawah 13 tahun. Kami tidak dengan sengaja mengumpulkan data dari anak di bawah 13 tahun. Jika kamu menduga ada anak yang memberikan datanya, hubungi kami agar data tersebut dihapus.</p>
+          </section>
+
+          <section class="policy-section" id="id-11" data-toc="11. Perubahan kebijakan">
+            <h2>11. Perubahan kebijakan</h2>
+            <p>Kebijakan ini dapat diperbarui. Perubahan dipublikasikan di halaman ini dengan tanggal pembaruan yang baru. Perubahan penting akan kami sampaikan di dalam aplikasi.</p>
+          </section>
+
+          <section class="policy-section" id="id-12" data-toc="12. Kontak">
+            <h2>12. Kontak</h2>
+            <div class="contact-list">
+              <p><b>Aplikasi:</b> HadirIn (<code>app.project.kelompokmaju</code>)</p>
+              <p><b>Pengembang:</b> Kelompok Maju</p>
+              <p><b>Email:</b> <a href="mailto:raisyafathuljabbar@gmail.com">raisyafathuljabbar@gmail.com</a></p>
+            </div>
+          </section>
+        </article>
+
+        <!-- ==================== ENGLISH ==================== -->
+        <article id="en" lang="en" class="lang-panel">
+          <p class="intro">
+            HadirIn (&ldquo;we&rdquo;) is an Android app that helps university students track their class attendance personally, scan class schedules for automatic input, and generate attendance summary reports in PDF format. This policy explains what data is processed, why, and the choices you have. By using HadirIn you agree to this policy.
+          </p>
+
+          <div class="summary-box">
+            <p class="summary-box-title">Quick summary</p>
+            <ul>
+              <li>Your class schedules, courses, attendance records and summaries are <b>stored on your device</b>, not on our servers. We do not operate our own server.</li>
+              <li>Accounts are handled by <b>Google Firebase</b> (email and password, or a Google account).</li>
+              <li>A schedule photo is <b>sent only when you use the Schedule Scanner</b>, to Google's Gemini service for automatic entry. The app does not keep your photo.</li>
+              <li>The app <b>does not access location (GPS) or biometric data</b>.</li>
+              <li>No ads, no sale of data, no advertising trackers.</li>
+              <li>You can <b>delete your account and all your data from inside the app</b>.</li>
+            </ul>
+          </div>
+
+          <section class="policy-section" id="en-1" data-toc="1. Data we process">
+            <h2>1. Data we process</h2>
+
+            <h3>Account data</h3>
+            <ul>
+              <li>Email address, display name and Firebase user ID (UID).</li>
+              <li>If you sign up with email: your password is processed and stored by Firebase Authentication. We cannot see it.</li>
+              <li>If you sign in with Google: we receive the name and email of the Google account you choose. We do not store your profile picture.</li>
+            </ul>
+
+            <h3>Data you enter (stored on your device)</h3>
+            <p>The following is stored in a local database on your device and is <b>not sent to our servers</b>:</p>
+            <ul>
+              <li>Student profile: name, email, basic academic details you enter (such as student ID, major or semester) and onboarding status.</li>
+              <li>Class schedule: course names, days, class times, rooms, lecturer names and total sessions/credits.</li>
+              <li>Attendance logs: session dates, attendance status (present, excused, sick, absent), personal notes and attendance percentages.</li>
+              <li>Reminder notification settings and exported PDF attendance reports saved to your device storage.</li>
+            </ul>
+
+            <h3>Photos for the Schedule Scanner</h3>
+            <p>When you use the schedule scanner you take a photo with the camera or pick an image from your gallery. That image is <b>sent over the internet to Google</b> (Gemini API via Firebase AI Logic) to read the schedule details so courses, days and times can be entered automatically.</p>
+            <ul>
+              <li>The app does not keep the photo after extraction finishes, and we do not store it on a server because we do not run one.</li>
+              <li>Google processes the image under the terms of the Gemini API. On the free tier, Google may use submitted content to improve its products. Therefore <b>do not photograph people, ID cards or other sensitive personal information</b>.</li>
+              <li>Before an image is sent, the app shows a notice and you can cancel.</li>
+            </ul>
+
+            <h3>Automatic technical data</h3>
+            <p>Firebase and Google Play services process technical data such as IP address, Firebase installation ID, device and app version information, and app verification tokens (Firebase App Check / Play Integrity). This is used for security and to prevent abuse. This version does not use third-party analytics or crash reporting.</p>
+          </section>
+
+          <section class="policy-section" id="en-2" data-toc="2. How we use data">
+            <h2>2. How we use data</h2>
+            <ul>
+              <li>Create accounts, sign you in and keep your account secure.</li>
+              <li>Store and display your class schedules, courses and personal attendance records.</li>
+              <li>Read schedule images to automatically populate your class timetable.</li>
+              <li>Calculate attendance summaries and generate PDF reports on your device.</li>
+              <li>Deliver class or attendance reminder notifications based on your preferences.</li>
+              <li>Protect the service and prevent abuse.</li>
+            </ul>
+            <p>We do not use your data for advertising or marketing profiles.</p>
+          </section>
+
+          <section class="policy-section" id="en-3" data-toc="3. Third-party services">
+            <h2>3. Third-party services</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Purpose</th>
+                    <th>Data processed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Firebase Authentication (Google)</td>
+                    <td>Sign up, sign in, password reset, account deletion</td>
+                    <td>Email, name, UID, sign-in tokens</td>
+                  </tr>
+                  <tr>
+                    <td>Google Sign-In</td>
+                    <td>Sign in with a Google account</td>
+                    <td>Name, email, Google account token</td>
+                  </tr>
+                  <tr>
+                    <td>Firebase AI Logic and Gemini API (Google)</td>
+                    <td>Extract class schedules from photos for auto-input</td>
+                    <td>The schedule photo you submit</td>
+                  </tr>
+                  <tr>
+                    <td>Firebase App Check / Play Integrity (Google)</td>
+                    <td>Verify requests come from the genuine app</td>
+                    <td>App and device verification tokens</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Firebase privacy information: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.</p>
+          </section>
+
+          <section class="policy-section" id="en-4" data-toc="4. Data sharing">
+            <h2>4. Data sharing</h2>
+            <p>We do not sell your data. Data is processed only by the service providers in the table above, as needed for the app to work. We may also disclose data when required by applicable law or to protect the security and rights of users.</p>
+          </section>
+
+          <section class="policy-section" id="en-5" data-toc="5. Device permissions">
+            <h2>5. Device permissions</h2>
+            <ul>
+              <li><b>Camera and photo gallery</b>: used only when you choose the schedule scanner feature. Without this permission, automatic scanning cannot be used, but you can still add schedules manually.</li>
+              <li><b>Storage / file access</b>: used to save and export student attendance summary reports in PDF format to your device.</li>
+              <li><b>Notifications</b>: used to remind you about upcoming classes or logging attendance. You can turn this off anytime in your device settings.</li>
+              <li><b>Internet</b>: needed to sign in and run the automatic Schedule Scanner. Logging attendance, viewing schedules and exporting PDFs work offline once you are signed in.</li>
+            </ul>
+            <p>HadirIn <b>does not request or access location (GPS) or biometric data</b>.</p>
+          </section>
+
+          <section class="policy-section" id="en-6" data-toc="6. Storage and retention">
+            <h2>6. Storage and retention</h2>
+            <ul>
+              <li>Local data (schedules, courses and attendance logs) stays on your device until you delete it, delete your account, uninstall the app, or clear app data.</li>
+              <li>PDF summary files you export are saved in your device storage and remain there until you delete them via your file manager.</li>
+              <li>Account data (email, name, UID) is kept by Firebase while your account is active and is deleted when you delete your account.</li>
+              <li>Because local data is not synced to a server, it does not move to another device automatically.</li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="en-7" data-toc="7. Deleting your account and data">
+            <h2>7. Deleting your account and data</h2>
+            <p>In the app: open HadirIn, tap the profile icon at the top right of Home, choose <b>Account Settings</b>, then <b>Delete account</b> and confirm. This deletes your Firebase account and all local data on that device. If asked to sign in again for security, do so and repeat.</p>
+            <p>If you cannot open the app, email <a href="mailto:raisyafathuljabbar@gmail.com?subject=Delete%20HadirIn%20account">raisyafathuljabbar@gmail.com</a> with the subject &ldquo;Delete HadirIn account&rdquo; from your registered email address. We delete your account within 30 days. Full instructions are on the account deletion page.</p>
+          </section>
+
+          <section class="policy-section" id="en-8" data-toc="8. Security">
+            <h2>8. Security</h2>
+            <p>Communication between the app and Google services uses encrypted connections. Local data is kept in the app's private storage on your device. We work to protect your data, but no method of storage or transmission is completely risk-free. Keeping your device and password secure also matters.</p>
+          </section>
+
+          <section class="policy-section" id="en-9" data-toc="9. Your rights">
+            <h2>9. Your rights</h2>
+            <p>Under applicable data protection law, including Indonesia's Law No. 27 of 2022 on Personal Data Protection, you may access, correct and request deletion of your data, and withdraw consent. Most of this you can do directly in the app (edit profile, schedules or attendance, delete data, delete account). For other requests, contact us at the email below.</p>
+          </section>
+
+          <section class="policy-section" id="en-10" data-toc="10. Children">
+            <h2>10. Children</h2>
+            <p>HadirIn is intended for college students and is not directed to children under 13. We do not knowingly collect data from children under 13. If you believe a child has provided data, contact us so it can be deleted.</p>
+          </section>
+
+          <section class="policy-section" id="en-11" data-toc="11. Changes to this policy">
+            <h2>11. Changes to this policy</h2>
+            <p>We may update this policy. Changes are published on this page with a new date. Material changes will be announced in the app.</p>
+          </section>
+
+          <section class="policy-section" id="en-12" data-toc="12. Contact">
+            <h2>12. Contact</h2>
+            <div class="contact-list">
+              <p><b>App:</b> HadirIn (<code>app.project.kelompokmaju</code>)</p>
+              <p><b>Developer:</b> Kelompok Maju</p>
+              <p><b>Email:</b> <a href="mailto:raisyafathuljabbar@gmail.com">raisyafathuljabbar@gmail.com</a></p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>HadirIn &middot; app.project.kelompokmaju &middot; Kelompok Maju</span>
+      <a href="mailto:raisyafathuljabbar@gmail.com">raisyafathuljabbar@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const uiText = {
+        id: {
+          title: "Kebijakan Privasi — HadirIn",
+          navSubtitle: "Kebijakan Privasi",
+          heading: "Kebijakan Privasi HadirIn",
+          updated: "Terakhir diperbarui: 28 Desember 2026",
+          pkgLabel: "Nama paket aplikasi:",
+          toc: "Daftar Isi"
+        },
+        en: {
+          title: "Privacy Policy — HadirIn",
+          navSubtitle: "Privacy Policy",
+          heading: "HadirIn Privacy Policy",
+          updated: "Last updated: December 28, 2026",
+          pkgLabel: "App package name:",
+          toc: "Contents"
+        }
+      };
+
+      const buttons = document.querySelectorAll(".lang-btn");
+      const panels = {
+        id: document.getElementById("id"),
+        en: document.getElementById("en")
+      };
+      const tocDesktop = document.getElementById("tocDesktopList");
+      const tocMobile = document.getElementById("tocMobileList");
+      const tocMobileBox = document.querySelector(".toc-mobile");
+
+      let observer = null;
+
+      function renderToc(lang) {
+        const sections = panels[lang].querySelectorAll(".policy-section");
+        const html = Array.from(sections).map((sec, i) =>
+          `<li><a href="#${sec.id}" class="${i === 0 ? "active" : ""}">${sec.dataset.toc}</a></li>`
+        ).join("");
+
+        tocDesktop.innerHTML = html;
+        tocMobile.innerHTML = html;
+
+        tocMobile.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (tocMobileBox) tocMobileBox.open = false;
+          });
+        });
+
+        if (observer) observer.disconnect();
+        const links = tocDesktop.querySelectorAll("a");
+
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      function switchLang(lang, updateUrl) {
+        if (!panels[lang]) lang = "id";
+        const t = uiText[lang];
+
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        document.getElementById("navSubtitle").textContent = t.navSubtitle;
+        document.getElementById("pageHeading").textContent = t.heading;
+        document.getElementById("pageUpdated").textContent = t.updated;
+        document.getElementById("pkgLabel").textContent = t.pkgLabel;
+        document.getElementById("tocLabelDesktop").textContent = t.toc;
+        document.getElementById("tocLabelMobile").textContent = t.toc;
+
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle("active", k === lang);
+        });
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        renderToc(lang);
+
+        if (updateUrl && history.replaceState) {
+          history.replaceState(null, "", "#" + lang);
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => switchLang(btn.dataset.lang, true));
+      });
+
+      const hash = window.location.hash.replace("#", "");
+      switchLang(hash === "en" || hash.startsWith("en-") ? "en" : "id", false);
+    })();
+  </script>
+</body>
+</html>
