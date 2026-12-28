@@ -2,11 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kebijakan Privasi — HadirIn</title>
   <meta name="description" content="Kebijakan privasi aplikasi HadirIn / HadirIn app privacy policy">
-  <!-- Ganti href di bawah dengan "logo_hadirin.png" jika sudah memiliki file logo -->
-  <link rel="icon" type="image/svg+xml" href="icon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +24,7 @@
       --brand: #2563eb;
       --brand-soft: #eff6ff;
       --link: #1d4ed8;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.94);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -34,9 +36,9 @@
         --muted: #94a3b8;
         --line: #242e3d;
         --brand: #3b82f6;
-        --brand-soft: rgba(59, 130, 246, 0.14);
+        --brand-soft: rgba(59, 130, 246, 0.16);
         --link: #60a5fa;
-        --nav-bg: rgba(15, 19, 26, 0.92);
+        --nav-bg: rgba(15, 19, 26, 0.94);
       }
     }
 
@@ -52,12 +54,14 @@
       background: var(--bg);
       color: var(--body);
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.72;
+      font-size: 15px;
+      line-height: 1.68;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Minimal Top Bar */
+    /* Mobile-First Sticky Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -66,68 +70,54 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
     }
 
     .topbar-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--ink);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15.5px;
       letter-spacing: -0.2px;
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--brand);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 15px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       object-fit: cover;
       display: block;
+      flex-shrink: 0;
     }
 
-    .brand-sep {
-      color: var(--line);
-      font-weight: 400;
-      margin: 0 2px;
-    }
-
+    .brand-sep,
     .brand-sub {
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 14.5px;
+      display: none;
     }
 
     .lang-tabs {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 13.5px;
+      gap: 2px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -135,11 +125,13 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 6px 10px;
+      min-height: 32px;
       border-radius: 6px;
       cursor: pointer;
+      white-space: nowrap;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -149,134 +141,77 @@
 
     .lang-btn.active {
       color: var(--link);
-      background: var(--brand-soft);
+      background: var(--bg);
       font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* Page Container */
+    /* Mobile-First Page Container */
     .page {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 24px 80px;
+      padding: 24px 16px 56px;
     }
 
     /* Document Header */
     .doc-header {
-      max-width: 720px;
-      padding-bottom: 28px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 36px;
+      margin-bottom: 22px;
     }
 
     .doc-header h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: var(--ink);
-      font-size: clamp(28px, 4vw, 36px);
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: -0.7px;
-      line-height: 1.2;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
     }
 
     .doc-meta {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 12px;
+      gap: 4px 10px;
+    }
+
+    .meta-dot {
+      display: none;
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.86em;
       background: var(--subtle);
       color: var(--ink);
       padding: 2px 6px;
       border-radius: 4px;
       border: 1px solid var(--line);
+      word-break: break-all;
     }
 
-    /* Main Grid */
+    /* Layout */
     .layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 20px;
       align-items: start;
     }
 
-    @media (min-width: 900px) {
-      .layout {
-        grid-template-columns: 230px minmax(0, 680px);
-        gap: 64px;
-      }
-    }
-
-    /* Desktop TOC (Plain Editorial, Hidden Scrollbar) */
     .toc-desktop {
       display: none;
     }
 
-    @media (min-width: 900px) {
-      .toc-desktop {
-        display: block;
-        position: sticky;
-        top: 84px;
-        max-height: calc(100vh - 104px);
-        overflow-y: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .toc-desktop::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    .toc-label {
-      margin: 0 0 10px;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-    }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .toc-list a {
-      display: block;
-      padding: 4.5px 0 4.5px 14px;
-      margin-left: -1px;
-      border-left: 2px solid transparent;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.38;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .toc-list a:hover {
-      color: var(--ink);
-    }
-
-    .toc-list a.active {
-      color: var(--link);
-      font-weight: 600;
-      border-left-color: var(--brand);
-    }
-
-    /* Mobile TOC */
+    /* Mobile Collapsible TOC */
     .toc-mobile {
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 16px;
+      border-radius: 10px;
       background: var(--subtle);
+      margin-bottom: 22px;
     }
 
     .toc-mobile summary {
@@ -284,48 +219,66 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--ink);
+      padding: 13px 16px;
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      user-select: none;
     }
 
     .toc-mobile summary::-webkit-details-marker { display: none; }
 
+    .toc-mobile summary svg {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
     .toc-mobile[open] summary {
-      margin-bottom: 10px;
-      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
 
-    .toc-mobile .toc-list {
-      border-left: 0;
+    .toc-mobile[open] summary svg {
+      transform: rotate(180deg);
     }
 
-    .toc-mobile .toc-list a {
-      padding: 5px 0;
-      border-left: 0;
-      margin-left: 0;
-      font-size: 13.5px;
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 16px 12px;
     }
 
-    @media (min-width: 900px) {
-      .toc-mobile { display: none; }
+    .toc-list a {
+      display: block;
+      padding: 8px 0;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+      transition: color 0.15s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      color: var(--link);
+      font-weight: 600;
     }
 
     /* Language Panels */
     .lang-panel {
       display: none;
+      min-width: 0;
     }
 
     .lang-panel.active {
       display: block;
     }
 
-    /* Editorial Typography */
+    /* Typography */
     .intro {
-      margin: 0 0 24px;
-      font-size: 16px;
+      margin: 0 0 20px;
+      font-size: 15px;
       color: var(--body);
     }
 
@@ -334,13 +287,13 @@
       border: 1px solid var(--line);
       border-left: 3px solid var(--brand);
       border-radius: 8px;
-      padding: 18px 22px;
-      margin: 0 0 36px;
+      padding: 15px 16px;
+      margin: 0 0 28px;
     }
 
     .summary-box-title {
-      margin: 0 0 10px;
-      font-size: 14.5px;
+      margin: 0 0 8px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -352,14 +305,14 @@
 
     .summary-box li {
       margin: 6px 0;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     section.policy-section {
-      padding-top: 28px;
-      margin-top: 28px;
+      padding-top: 24px;
+      margin-top: 24px;
       border-top: 1px solid var(--line);
-      scroll-margin-top: 84px;
+      scroll-margin-top: 68px;
     }
 
     section.policy-section:first-of-type {
@@ -369,23 +322,24 @@
     }
 
     h2 {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--ink);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.25px;
       line-height: 1.35;
     }
 
     h3 {
-      margin: 22px 0 8px;
+      margin: 18px 0 6px;
       color: var(--ink);
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
     }
 
     p {
-      margin: 10px 0;
+      margin: 9px 0;
+      overflow-wrap: anywhere;
     }
 
     b, strong {
@@ -394,88 +348,113 @@
     }
 
     ul {
-      margin: 10px 0 14px;
-      padding-left: 20px;
+      margin: 8px 0 12px;
+      padding-left: 19px;
     }
 
     li {
       margin: 6px 0;
+      overflow-wrap: anywhere;
     }
 
     a {
       color: var(--link);
       text-decoration: underline;
       text-underline-offset: 3px;
+      overflow-wrap: anywhere;
     }
 
     a:hover {
       color: var(--ink);
     }
 
-    /* Clean Minimal Table */
+    /* Mobile-First Stacked Table (No Horizontal Scroll on Phone) */
     .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14.5px;
-      min-width: 500px;
+      font-size: 14px;
     }
 
-    th, td {
-      text-align: left;
-      padding: 12px 14px 12px 0;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
+    thead {
+      display: none;
     }
 
-    th {
-      color: var(--ink);
+    tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    tr {
+      display: block;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    td {
+      display: block;
+      padding: 3px 0;
+      border: 0;
+    }
+
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11.5px;
       font-weight: 600;
-      font-size: 13.5px;
-      border-bottom: 1.5px solid var(--line);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 1px;
     }
 
     td:first-child {
       color: var(--ink);
-      font-weight: 500;
-      padding-right: 18px;
+      font-weight: 600;
+      font-size: 14.5px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td:first-child::before {
+      display: none;
     }
 
     /* Contact Block */
     .contact-list {
       margin: 12px 0 0;
-      padding: 16px 20px;
+      padding: 14px 16px;
       background: var(--subtle);
       border: 1px solid var(--line);
       border-radius: 8px;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .contact-list p {
-      margin: 4px 0;
+      margin: 5px 0;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--line);
-      margin-top: 24px;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     .footer-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 18px 16px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13.5px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -489,11 +468,122 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 600px) {
-      .topbar-inner { padding: 12px 18px; }
-      .page { padding: 32px 18px 64px; }
-      .brand-sep, .brand-sub { display: none; }
-      .footer-inner { padding: 20px 18px; }
+    /* Tablet & Larger Phone (>= 640px) */
+    @media (min-width: 640px) {
+      body { font-size: 15.5px; line-height: 1.72; }
+      .topbar-inner { padding: 13px 24px; }
+      .brand { font-size: 16px; gap: 10px; }
+      .brand img { width: 30px; height: 30px; border-radius: 8px; }
+      .brand-sep { display: inline; color: var(--line); margin: 0 2px; }
+      .brand-sub { display: inline; color: var(--muted); font-weight: 500; font-size: 14.5px; }
+      .lang-btn { font-size: 13.5px; padding: 5px 12px; }
+      .page { padding: 36px 24px 72px; }
+      .doc-header h1 { font-size: 32px; }
+      .doc-meta { font-size: 14px; }
+      .meta-dot { display: inline; }
+      h2 { font-size: 20px; }
+      h3 { font-size: 15.5px; }
+      .intro { font-size: 16px; }
+      .summary-box { padding: 18px 22px; }
+
+      /* Switch back to standard editorial table */
+      thead { display: table-header-group; }
+      tbody { display: table-row-group; }
+      tr {
+        display: table-row;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+      }
+      th, td {
+        display: table-cell;
+        text-align: left;
+        padding: 12px 14px 12px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 13.5px;
+        border-bottom: 1.5px solid var(--line);
+      }
+      td::before { display: none; }
+      td:first-child {
+        font-size: 14.5px;
+        font-weight: 500;
+        padding: 12px 18px 12px 0;
+        margin: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .footer-inner {
+        padding: 22px 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13.5px;
+      }
+    }
+
+    /* Laptop / Desktop (>= 900px) */
+    @media (min-width: 900px) {
+      .page { padding: 48px 24px 80px; }
+      .doc-header {
+        max-width: 720px;
+        padding-bottom: 28px;
+        margin-bottom: 36px;
+      }
+      .doc-header h1 { font-size: 36px; letter-spacing: -0.7px; }
+      .layout {
+        grid-template-columns: 230px minmax(0, 680px);
+        gap: 64px;
+      }
+      .toc-mobile { display: none; }
+      .toc-desktop {
+        display: block;
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .toc-desktop::-webkit-scrollbar { display: none; }
+      .toc-label {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+      }
+      .toc-desktop .toc-list {
+        padding: 0;
+        border-left: 1px solid var(--line);
+      }
+      .toc-desktop .toc-list a {
+        padding: 4.5px 0 4.5px 14px;
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+        font-size: 13px;
+        line-height: 1.38;
+      }
+      .toc-desktop .toc-list a:hover {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .toc-desktop .toc-list a.active {
+        color: var(--link);
+        font-weight: 600;
+        border-left-color: var(--brand);
+      }
+      section.policy-section {
+        padding-top: 28px;
+        margin-top: 28px;
+        scroll-margin-top: 84px;
+      }
     }
   </style>
 </head>
@@ -502,8 +592,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand">
-        <!-- Jika sudah ada file logo, ganti <span class="brand-mark">H</span> dengan: <img src="logo_hadirin.png" alt="Logo HadirIn"> -->
-        <img src="icon.png" alt="logo HadirIn">
+        <img src="icon.png" alt="Logo HadirIn">
         <span>HadirIn</span>
         <span class="brand-sep">/</span>
         <span class="brand-sub" id="navSubtitle">Kebijakan Privasi</span>
@@ -520,9 +609,9 @@
     <div class="doc-header">
       <h1 id="pageHeading">Kebijakan Privasi HadirIn</h1>
       <p class="doc-meta">
-        <span id="pageUpdated">Terakhir diperbarui: 28 Desember 2026</span>
-        <span>&middot;</span>
-        <span><span id="pkgLabel">Nama paket aplikasi:</span> <code>app.project.kelompokmaju</code></span>
+        <span id="pageUpdated">Terakhir diperbarui: 29 Desember 2026</span>
+        <span class="meta-dot">&middot;</span>
+        <span><span id="pkgLabel">Paket aplikasi:</span> <code>app.project.kelompokmaju</code></span>
       </p>
     </div>
 
@@ -538,7 +627,7 @@
         <details class="toc-mobile">
           <summary>
             <span id="tocLabelMobile">Daftar Isi</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <ul class="toc-list" id="tocMobileList"></ul>
         </details>
@@ -618,24 +707,24 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Firebase Authentication (Google)</td>
-                    <td>Daftar, masuk, lupa sandi, hapus akun</td>
-                    <td>Email, nama, UID, token login</td>
+                    <td data-label="Layanan">Firebase Authentication (Google)</td>
+                    <td data-label="Fungsi">Daftar, masuk, lupa sandi, hapus akun</td>
+                    <td data-label="Data yang diproses">Email, nama, UID, token login</td>
                   </tr>
                   <tr>
-                    <td>Masuk dengan Google (Google Sign-In)</td>
-                    <td>Masuk dengan akun Google</td>
-                    <td>Nama, email, token akun Google</td>
+                    <td data-label="Layanan">Masuk dengan Google (Google Sign-In)</td>
+                    <td data-label="Fungsi">Masuk dengan akun Google</td>
+                    <td data-label="Data yang diproses">Nama, email, token akun Google</td>
                   </tr>
                   <tr>
-                    <td>Firebase AI Logic dan Gemini API (Google)</td>
-                    <td>Membaca jadwal kuliah dari foto untuk input otomatis</td>
-                    <td>Foto jadwal yang kamu kirim</td>
+                    <td data-label="Layanan">Firebase AI Logic dan Gemini API (Google)</td>
+                    <td data-label="Fungsi">Membaca jadwal kuliah dari foto untuk input otomatis</td>
+                    <td data-label="Data yang diproses">Foto jadwal yang kamu kirim</td>
                   </tr>
                   <tr>
-                    <td>Firebase App Check / Play Integrity (Google)</td>
-                    <td>Memastikan permintaan berasal dari aplikasi asli</td>
-                    <td>Token verifikasi aplikasi dan perangkat</td>
+                    <td data-label="Layanan">Firebase App Check / Play Integrity (Google)</td>
+                    <td data-label="Fungsi">Memastikan permintaan berasal dari aplikasi asli</td>
+                    <td data-label="Data yang diproses">Token verifikasi aplikasi dan perangkat</td>
                   </tr>
                 </tbody>
               </table>
@@ -780,24 +869,24 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Firebase Authentication (Google)</td>
-                    <td>Sign up, sign in, password reset, account deletion</td>
-                    <td>Email, name, UID, sign-in tokens</td>
+                    <td data-label="Service">Firebase Authentication (Google)</td>
+                    <td data-label="Purpose">Sign up, sign in, password reset, account deletion</td>
+                    <td data-label="Data processed">Email, name, UID, sign-in tokens</td>
                   </tr>
                   <tr>
-                    <td>Google Sign-In</td>
-                    <td>Sign in with a Google account</td>
-                    <td>Name, email, Google account token</td>
+                    <td data-label="Service">Google Sign-In</td>
+                    <td data-label="Purpose">Sign in with a Google account</td>
+                    <td data-label="Data processed">Name, email, Google account token</td>
                   </tr>
                   <tr>
-                    <td>Firebase AI Logic and Gemini API (Google)</td>
-                    <td>Extract class schedules from photos for auto-input</td>
-                    <td>The schedule photo you submit</td>
+                    <td data-label="Service">Firebase AI Logic and Gemini API (Google)</td>
+                    <td data-label="Purpose">Extract class schedules from photos for auto-input</td>
+                    <td data-label="Data processed">The schedule photo you submit</td>
                   </tr>
                   <tr>
-                    <td>Firebase App Check / Play Integrity (Google)</td>
-                    <td>Verify requests come from the genuine app</td>
-                    <td>App and device verification tokens</td>
+                    <td data-label="Service">Firebase App Check / Play Integrity (Google)</td>
+                    <td data-label="Purpose">Verify requests come from the genuine app</td>
+                    <td data-label="Data processed">App and device verification tokens</td>
                   </tr>
                 </tbody>
               </table>
@@ -884,16 +973,16 @@
           title: "Kebijakan Privasi — HadirIn",
           navSubtitle: "Kebijakan Privasi",
           heading: "Kebijakan Privasi HadirIn",
-          updated: "Terakhir diperbarui: 28 Desember 2026",
-          pkgLabel: "Nama paket aplikasi:",
+          updated: "Terakhir diperbarui: 29 Desember 2026",
+          pkgLabel: "Paket aplikasi:",
           toc: "Daftar Isi"
         },
         en: {
           title: "Privacy Policy — HadirIn",
           navSubtitle: "Privacy Policy",
           heading: "HadirIn Privacy Policy",
-          updated: "Last updated: December 28, 2026",
-          pkgLabel: "App package name:",
+          updated: "Last updated: December 29, 2026",
+          pkgLabel: "App package:",
           toc: "Contents"
         }
       };
